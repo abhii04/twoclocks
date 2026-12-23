@@ -1,0 +1,14 @@
+{
+  "name": "twoclocks",
+  "version": "1.0.0",
+  "description": "Line up separately recorded podcast tracks and remove the clock drift between them",
+  "license": "MIT",
+  "author": "abhii04",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}
