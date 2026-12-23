@@ -1,0 +1,79 @@
+/* The feel of a tape machine's front panel: cool grey, black lettering, one red mark. */
+:root {
+  --panel: #e6e9e7;
+  --face: #f3f5f4;
+  --ink: #1d2321;
+  --quiet: #55605b;
+  --rule: #c3cac6;
+  --mark: #b23a1c;
+  --space: 8px;
+  --text: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --figures: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--panel);
+  color: var(--ink);
+  font: 16px/1.5 var(--text);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 5) calc(var(--space) * 3) calc(var(--space) * 8);
+}
+
+h1, h2, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.name { font: 14px var(--figures); }
+h1 { margin: calc(var(--space) * 3) 0 calc(var(--space) * 2); font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 18px; line-height: 1.3; }
+.quiet, .hint, footer { color: var(--quiet); }
+header .quiet { margin-top: var(--space); }
+
+.field { margin-top: calc(var(--space) * 5); }
+.field.over { outline: 2px solid var(--mark); outline-offset: calc(var(--space) * 1.5); }
+
+.files > li { margin-top: calc(var(--space) * 1.5); padding: calc(var(--space) * 1.5) calc(var(--space) * 2); background: var(--face); }
+.file-row { display: flex; gap: calc(var(--space) * 2); align-items: baseline; justify-content: space-between; }
+.file-name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+
+.choose { display: inline-block; margin-top: calc(var(--space) * 1.5); cursor: pointer; }
+.choose input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.choose span, button { display: inline-block; padding: 10px 16px; border: 1px solid var(--ink); border-radius: 3px; background: none; color: inherit; font: 600 16px/1.3 var(--text); cursor: pointer; }
+.choose span:hover, button:hover:enabled { background: var(--face); }
+button#run { border-color: var(--mark); background: var(--mark); color: #fff; }
+button#run:hover:enabled { background: #96300f; }
+button:disabled { border-color: var(--rule); color: var(--quiet); cursor: default; }
+button#run:disabled { border-color: var(--rule); background: none; color: var(--quiet); }
+button.remove { padding: 4px 0; border: 0; background: none; color: var(--quiet); font-weight: 400; text-decoration: underline; }
+:focus-visible, .choose input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.action { display: flex; flex-wrap: wrap; gap: var(--space) calc(var(--space) * 2); align-items: center; margin-top: calc(var(--space) * 5); }
+
+progress { display: block; width: 100%; height: 4px; margin-top: var(--space); border: 0; background: var(--rule); appearance: none; }
+progress::-webkit-progress-bar { background: var(--rule); }
+progress::-webkit-progress-value { background: var(--ink); }
+progress::-moz-progress-bar { background: var(--ink); }
+
+.problem { margin-top: var(--space); color: var(--mark); }
+.result { margin-top: var(--space); }
+.finding { font-size: 20px; line-height: 1.35; }
+figure { margin-top: calc(var(--space) * 2); }
+figcaption { color: var(--quiet); font-size: 14px; }
+.plot { min-height: 190px; }
+.plot text { fill: var(--quiet); font: 12px var(--figures); }
+.plot .grid { stroke: var(--rule); }
+.plot .zero { stroke: var(--ink); }
+.plot .fit { stroke: var(--mark); stroke-width: 2; }
+.plot circle { fill: var(--quiet); }
+.notes li { padding: 2px 0; }
+.save { margin-top: calc(var(--space) * 2); }
+
+footer { margin-top: calc(var(--space) * 8); font-size: 14px; }
+a { color: inherit; }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>twoclocks: line up podcast tracks that drift apart</title>
+  <meta name="description" content="Line up separately recorded podcast tracks with the call recording and remove the clock drift between them. Runs in your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 5h12M2 11h12' stroke='%231d2321' stroke-width='2'/><path d='M4 2v6M7 8v6' stroke='%23b23a1c' stroke-width='2'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="name">twoclocks</p>
+      <h1>Line up podcast tracks that drift apart</h1>
+      <p>For shows where everyone records their own microphone and someone also records the call. Matching a clap fixes the start. No two recorders run at quite the same speed, so the tracks still slip apart after it. This removes the slip as well.</p>
+      <p class="quiet">Your files are read on this computer and are not uploaded.</p>
+    </header>
+
+    <form id="form">
+      <section class="field" data-drop="reference">
+        <h2>The call</h2>
+        <p class="hint">One recording with every voice in it, such as the Zoom audio.</p>
+        <ul id="reference-list" class="files"></ul>
+        <label class="choose"><input type="file" id="reference-input" accept="audio/*,video/mp4,.wav,.flac,.m4a"><span id="reference-choose">Choose the call recording</span></label>
+      </section>
+
+      <section class="field" data-drop="tracks">
+        <h2>Each person’s own recording</h2>
+        <p class="hint">You will get each one back as a WAV that starts and ends with the call.</p>
+        <ul id="track-list" class="files"></ul>
+        <label class="choose"><input type="file" id="track-input" accept="audio/*,video/mp4,.wav,.flac,.m4a" multiple><span id="track-choose">Choose tracks</span></label>
+      </section>
+
+      <div class="action">
+        <button id="run" type="submit" disabled>Line up tracks</button>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+
+    <footer>
+      <a href="https://github.com/abhii04/twoclocks">Source and limits</a>
+    </footer>
+  </main>
+
+  <template id="track-template">
+    <li>
+      <div class="file-row">
+        <span class="file-name"></span>
+        <button type="button" class="remove">Remove</button>
+      </div>
+      <progress max="1" hidden></progress>
+      <p class="problem" hidden></p>
+      <div class="result" hidden>
+        <p class="finding"></p>
+        <figure>
+          <figcaption>How far out of line it would be with only the start matched</figcaption>
+          <div class="plot"></div>
+        </figure>
+        <ul class="notes"></ul>
+        <button type="button" class="save">Save aligned WAV</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
