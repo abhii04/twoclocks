@@ -66,7 +66,8 @@ progress::-moz-progress-bar { background: var(--ink); }
 .finding { font-size: 20px; line-height: 1.35; }
 figure { margin-top: calc(var(--space) * 2); }
 figcaption { color: var(--quiet); font-size: 14px; }
-.plot { min-height: 190px; }
+.plot { min-height: 190px; overflow: hidden; }
+.plot svg { display: block; }
 .plot text { fill: var(--quiet); font: 12px var(--figures); }
 .plot .grid { stroke: var(--rule); }
 .plot .zero { stroke: var(--ink); }

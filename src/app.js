@@ -209,7 +209,7 @@ function describeDrift({ drift, canSeeDrift, segments }, trackSeconds) {
 function describeDetails(clock) {
   const { offset, drift, canSeeDrift, segments } = clock
   const details = [`Starts ${Math.abs(offset).toFixed(3)} s ${offset < 0 ? 'before' : 'after'} the call.`]
-  if (canSeeDrift) details.push(`Its clock ran ${Math.abs(drift * 1e6).toFixed(1)} parts per million ${drift < 0 ? 'fast' : 'slow'} against the call.`)
+  if (canSeeDrift && Math.abs(drift) >= 1e-7) details.push(`Its clock ran ${Math.abs(drift * 1e6).toFixed(1)} parts per million ${drift < 0 ? 'fast' : 'slow'} against the call.`)
   segments.slice(1).forEach((segment, i) => {
     const change = segment.offset - segments[i].offset
     const at = formatTime(offsetAt(clock, segment.start) + segment.start)
